@@ -1,0 +1,454 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Nunito:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --sunny:#FAC775;--coral:#F09975;--sky:#85B7EB;--forest:#97C459;--lav:#AFA9EC;
+  --bg:#FFFDF5;--txt:#2C2C2A;--muted:#888780;--card-r:16px;
+}
+body{font-family:'Nunito',sans-serif;background:transparent;color:var(--txt);}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#FAC775 0%,#F09975 45%,#AFA9EC 100%);padding:2.2rem 1.5rem 2.5rem;text-align:center;border-radius:0 0 48px 48px;position:relative;overflow:hidden;margin-bottom:1.5rem;}
+.hdr::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 60%,rgba(255,255,255,.25) 0%,transparent 55%),radial-gradient(circle at 85% 25%,rgba(255,255,255,.18) 0%,transparent 50%);}
+.hdr h1{font-family:'Unbounded',sans-serif;font-size:clamp(1.5rem,5vw,2.6rem);font-weight:900;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.15);position:relative;line-height:1.2;}
+.hdr p{color:rgba(255,255,255,.92);font-size:1rem;margin-top:.4rem;font-weight:700;position:relative;}
+.hdr-flag{font-size:2.8rem;display:block;margin-bottom:.4rem;position:relative;}
+nav{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;padding:.8rem 1rem 1rem;}
+nav a{text-decoration:none;background:#fff;border:2px solid var(--sunny);color:var(--txt);padding:.35rem .85rem;border-radius:999px;font-weight:700;font-size:.8rem;cursor:pointer;transition:background .18s;}
+nav a:hover{background:var(--sunny);}
+
+/* SECTION TITLES */
+.sec-title{font-family:'Unbounded',sans-serif;font-size:clamp(1rem,2.8vw,1.4rem);font-weight:700;text-align:center;margin:2rem 0 1.1rem;color:var(--txt);}
+
+/* TOPICS */
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.9rem;padding:0 1rem;}
+.topic-card{background:#fff;border-radius:var(--card-r);border:2px solid transparent;padding:1.1rem;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.topic-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.09);}
+.topic-card .tc-emoji{font-size:1.9rem;display:block;margin-bottom:.4rem;}
+.topic-card h3{font-weight:800;font-size:.95rem;margin-bottom:.25rem;}
+.topic-card .tc-sum{font-size:.8rem;color:var(--muted);line-height:1.4;}
+.topic-card .tc-det{display:none;font-size:.8rem;line-height:1.5;margin-top:.55rem;color:var(--txt);border-top:1.5px dashed rgba(0,0,0,.1);padding-top:.55rem;}
+.topic-card.open .tc-det{display:block;}
+.topic-card.open .tc-sum{display:none;}
+.tc-hint{font-size:.72rem;color:var(--muted);margin-top:.4rem;font-style:italic;}
+.c-sunny{background:#FFFAED;border-color:#FAC775;}
+.c-coral{background:#FFF3EE;border-color:#F09975;}
+.c-sky{background:#EEF6FF;border-color:#85B7EB;}
+.c-forest{background:#F1FAEB;border-color:#97C459;}
+.c-lav{background:#F3F2FE;border-color:#AFA9EC;}
+
+/* TIMELINE */
+.tl-wrap{padding:0 1rem;position:relative;overflow:hidden;}
+.tl-track{position:absolute;left:50%;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,var(--sunny),var(--coral),var(--lav),var(--sky));border-radius:2px;transform:translateX(-50%);}
+.tl-item{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:1.2rem;position:relative;}
+.tl-item:nth-child(odd){flex-direction:row-reverse;}
+.tl-content{flex:1;background:#fff;border-radius:12px;padding:.75rem 1rem;font-size:.82rem;line-height:1.45;}
+.tl-item:nth-child(odd) .tl-content{text-align:right;border:2px solid var(--coral);}
+.tl-item:nth-child(even) .tl-content{border:2px solid var(--sky);}
+.tl-year{font-family:'Unbounded',sans-serif;font-weight:900;font-size:.8rem;width:68px;text-align:center;background:#fff;border:3px solid var(--sunny);border-radius:999px;padding:.3rem .4rem;z-index:1;flex-shrink:0;margin-top:.25rem;}
+.tl-content h4{font-weight:800;font-size:.88rem;margin-bottom:.2rem;}
+
+/* FIGURES */
+.fig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.9rem;padding:0 1rem;}
+.fig-card{background:#fff;border-radius:var(--card-r);border:2px solid #eee;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.fig-card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.08);}
+.fig-top{padding:1rem 1rem .6rem;display:flex;align-items:center;gap:.7rem;}
+.fig-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;}
+.fig-card h3{font-weight:800;font-size:.88rem;line-height:1.3;}
+.fig-card .fig-role{font-size:.74rem;color:var(--muted);}
+.fig-body{display:none;padding:.6rem 1rem .9rem;border-top:1.5px dashed rgba(0,0,0,.1);font-size:.8rem;line-height:1.5;}
+.fig-card.open .fig-body{display:block;}
+.fig-year{display:inline-block;background:var(--sunny);border-radius:999px;font-size:.7rem;font-weight:800;padding:.15rem .55rem;margin-bottom:.35rem;}
+
+/* GAMES */
+.games-section{background:linear-gradient(135deg,#EEF6FF,#F3F2FE);border-radius:24px;margin:0 1rem;padding:1.5rem;}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem;margin-top:1rem;}
+.game-btn{background:#fff;border:none;border-radius:14px;padding:1.1rem;cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:'Nunito',sans-serif;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.game-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.1);}
+.game-btn .g-icon{font-size:2rem;display:block;margin-bottom:.4rem;}
+.game-btn h3{font-weight:800;font-size:.9rem;margin-bottom:.25rem;}
+.game-btn p{font-size:.76rem;color:var(--muted);}
+
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:1rem;}
+.modal.open{display:flex;}
+.modal-box{background:#fff;border-radius:24px;padding:1.8rem;max-width:500px;width:100%;max-height:85vh;overflow-y:auto;}
+.modal-box h2{font-family:'Unbounded',sans-serif;font-size:1.1rem;margin-bottom:.8rem;}
+.m-close{background:none;border:2px solid #ddd;border-radius:999px;padding:.45rem 1.3rem;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;font-size:.82rem;margin-top:.8rem;}
+.m-close:hover{background:#f5f5f5;}
+.prog-bar{height:6px;background:#eee;border-radius:3px;margin-bottom:.8rem;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--sunny),var(--coral));border-radius:3px;transition:width .4s ease;}
+
+/* QUIZ */
+.quiz-q{font-weight:700;font-size:.92rem;line-height:1.5;margin-bottom:.9rem;}
+.quiz-opts{display:grid;gap:.5rem;}
+.qopt{background:#f8f6f0;border:2px solid transparent;border-radius:12px;padding:.75rem 1rem;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.87rem;font-weight:700;text-align:left;transition:all .18s;}
+.qopt:hover{background:#EEF6FF;border-color:var(--sky);}
+.qopt.correct{background:#F1FAEB;border-color:#97C459;}
+.qopt.wrong{background:#FFF3EE;border-color:var(--coral);}
+.quiz-fb{margin-top:.8rem;font-weight:800;font-size:.95rem;}
+.q-next{margin-top:.8rem;background:var(--sunny);border:none;border-radius:999px;padding:.65rem 1.8rem;font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer;font-size:.9rem;display:none;}
+.q-next:hover{background:#EFB755;}
+.quiz-score{font-family:'Unbounded',sans-serif;font-size:2.5rem;font-weight:900;color:var(--coral);text-align:center;margin:.8rem 0;}
+
+/* MATCHING */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem;}
+.match-col{display:flex;flex-direction:column;gap:.5rem;}
+.m-item{background:#f8f6f0;border:2px solid transparent;border-radius:10px;padding:.65rem .6rem;cursor:pointer;font-size:.8rem;font-weight:700;text-align:center;transition:all .2s;font-family:'Nunito',sans-serif;line-height:1.3;}
+.m-item:hover{border-color:var(--sky);background:#EEF6FF;}
+.m-item.sel{border-color:var(--coral);background:#FFF3EE;}
+.m-item.matched{border-color:var(--forest);background:#F1FAEB;cursor:default;}
+.m-item.bad{border-color:var(--coral);background:#FFF3EE;animation:shake .3s;}
+.match-fb{margin-top:.8rem;font-weight:800;font-size:.9rem;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%,75%{transform:translateX(-4px);}50%{transform:translateX(4px);}}
+
+/* MEMORY */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.8rem;}
+.mem-card{aspect-ratio:1;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;font-family:'Unbounded',sans-serif;border:2px solid #ddd;background:#f8f6f0;transition:transform .15s;user-select:none;position:relative;overflow:hidden;}
+.mem-card:hover{transform:scale(1.04);}
+.mem-front{display:none;width:100%;height:100%;align-items:center;justify-content:center;text-align:center;font-size:.65rem;font-weight:800;font-family:'Nunito',sans-serif;line-height:1.3;padding:4px;}
+.mem-back{display:flex;align-items:center;justify-content:center;font-size:1.4rem;width:100%;height:100%;}
+.mem-card.flipped .mem-front{display:flex;}
+.mem-card.flipped .mem-back{display:none;}
+.mem-card.flipped{background:#EEF6FF;border-color:var(--sky);}
+.mem-card.matched-card{background:#F1FAEB;border-color:var(--forest);cursor:default;}
+.mem-card.matched-card .mem-front{display:flex;}
+.mem-card.matched-card .mem-back{display:none;}
+.mem-stats{display:flex;gap:1rem;margin-top:.8rem;font-size:.85rem;}
+.mem-stat{background:#f5f5f5;border-radius:10px;padding:.4rem .8rem;font-weight:800;}
+.mem-stat span{color:var(--coral);}
+
+/* FUNFACTS */
+.facts-wrap{background:#FFFDF5;border-radius:24px;margin:1.5rem 1rem;padding:1.5rem;border:2px dashed var(--sunny);}
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.7rem;margin-top:.9rem;}
+.fact-card{background:#fff;border-radius:12px;padding:.9rem;font-size:.82rem;line-height:1.5;}
+.fact-card:nth-child(1){border-left:4px solid var(--sunny);}
+.fact-card:nth-child(2){border-left:4px solid var(--coral);}
+.fact-card:nth-child(3){border-left:4px solid var(--sky);}
+.fact-card:nth-child(4){border-left:4px solid var(--forest);}
+.fact-card:nth-child(5){border-left:4px solid var(--lav);}
+.fact-emoji{font-size:1.4rem;display:block;margin-bottom:.35rem;}
+
+footer{text-align:center;padding:1.8rem 1rem;color:var(--muted);font-size:.83rem;font-weight:700;}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Сайт за история на България за 4 клас – теми, хронология, личности и игри</h2>
+
+<header class="hdr">
+  <span class="hdr-flag">🇧🇬</span>
+  <h1>История на България</h1>
+  <p>Учебен сайт за 4. клас</p>
+</header>
+
+<nav>
+  <a onclick="go('topics')">📖 Теми</a>
+  <a onclick="go('timeline')">🗓️ Хронология</a>
+  <a onclick="go('figures')">🌟 Личности</a>
+  <a onclick="go('games')">🎮 Игри</a>
+  <a onclick="go('facts')">💡 Факти</a>
+</nav>
+
+<div id="topics">
+  <p class="sec-title">📖 Теми от историята</p>
+  <div class="topics-grid" id="topicsGrid"></div>
+</div>
+
+<div id="timeline" style="margin-top:2rem;">
+  <p class="sec-title">🗓️ Хронология на събитията</p>
+  <div class="tl-wrap">
+    <div class="tl-track"></div>
+    <div id="tlItems"></div>
+  </div>
+</div>
+
+<div id="figures" style="margin-top:2rem;">
+  <p class="sec-title">🌟 Важни личности</p>
+  <div class="fig-grid" id="figGrid"></div>
+</div>
+
+<div id="games" style="margin-top:2rem;">
+  <div class="games-section">
+    <p class="sec-title" style="margin:0 0 .4rem;">🎮 Игри и викторини</p>
+    <p style="font-size:.83rem;color:var(--muted);">Провери знанията си с тези забавни игри!</p>
+    <div class="games-grid">
+      <button class="game-btn" onclick="startQuiz()">
+        <span class="g-icon">🧠</span>
+        <h3>Историческа викторина</h3>
+        <p>8 въпроса за историята на България</p>
+      </button>
+      <button class="game-btn" onclick="startMatching()">
+        <span class="g-icon">🔗</span>
+        <h3>Свържи личност-събитие</h3>
+        <p>Открий кой герой с какво е известен</p>
+      </button>
+      <button class="game-btn" onclick="startMemory()">
+        <span class="g-icon">🃏</span>
+        <h3>Мемори карти</h3>
+        <p>Намери двойките дата и събитие</p>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="facts" style="margin-top:2rem;">
+  <div class="facts-wrap">
+    <p class="sec-title" style="margin:0 0 .3rem;">💡 Интересни факти</p>
+    <div class="facts-grid">
+      <div class="fact-card"><span class="fact-emoji">⚡</span>Васил Левски обикалял страната преоблечен като търговец, за да не го хванат.</div>
+      <div class="fact-card"><span class="fact-emoji">🏺</span>Тракийският град Севтополис е открит под водите на язовир Копринка в Казанлък.</div>
+      <div class="fact-card"><span class="fact-emoji">📚</span>Паисий написал „История славянобългарска" само за 2 години – през 1762 г.</div>
+      <div class="fact-card"><span class="fact-emoji">🗺️</span>При Иван Асен II България граничела с три морета – Черно, Бяло и Адриатическо!</div>
+      <div class="fact-card"><span class="fact-emoji">✍️</span>Кирилицата е кръстена на Кирил, но всъщност той създал глаголицата. Кирилицата направили учениците му!</div>
+    </div>
+  </div>
+</div>
+
+<footer>Направено с ❤️ за учениците от 4. клас</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<script>
+const topics=[
+  {e:"🏛️",t:"Траките",s:"Древните жители на нашите земи.",d:"Траките живели на Балканския полуостров хиляди години преди нашата ера. Те били храбри воини и умели занаятчии. Правели красиви златни и сребърни съдове. Известни тракийски герои са Орфей – легендарният музикант, и Спартак – водачът на голямо въстание срещу Рим.",c:"c-sunny"},
+  {e:"🐎",t:"Прабългарите",s:"Конният народ от далечни степи.",d:"Прабългарите били номадски народ от степите на Централна Азия. Те били отлични конници и воини. Хан Аспарух ги повел на запад и основал българската държава на Балканите през 681 г.",c:"c-coral"},
+  {e:"🌾",t:"Славяните",s:"Мирните земеделци на Балканите.",d:"Славяните се заселили на Балканите през 6 век. Занимавали се със земеделие и скотовъдство. Живеели в малки селища с богати обичаи. Обединили се с прабългарите и заедно създали силна държава.",c:"c-sky"},
+  {e:"🏰",t:"Създаване на България (681 г.)",s:"Как хан Аспарух основал държавата.",d:"През 681 г. хан Аспарух победил Византия и сключил мирен договор. Така се родила първата българска държава – столица Плиска. Прабългари и славяни живели заедно и постепенно се сляли в един народ.",c:"c-forest"},
+  {e:"✝️",t:"Покръстването (864 г.)",s:"Княз Борис I приел християнството.",d:"През 864 г. княз Борис I решил да покръсти всички българи. Приели единна вяра – християнство. Покръстването сближило прабългари и славяни и дало на страната международно признание.",c:"c-lav"},
+  {e:"📝",t:"Кирил и Методий",s:"Създатели на славянската писменост.",d:"Братята Кирил и Методий от Солун създали глаголицата – първата славянска азбука. Учениците им Климент и Наум дошли в България и разработили кирилицата. Празнуваме ги на 24 май всяка година!",c:"c-sunny"},
+  {e:"👑",t:"Златен век – Цар Симеон",s:"Времето, когато България блестяла.",d:"Цар Симеон Велики управлявал от 893 до 927 г. България достигнала своя връх – разцвет на литературата, изкуството и архитектурата. Столицата Преслав се превърнала в един от най-красивите градове на Европа.",c:"c-coral"},
+  {e:"🦁",t:"Второ българско царство",s:"Асен и Петър върнали свободата.",d:"След над 150 г. под Византия, братята Асен и Петър вдигнали въстание в Търново (1185 г.) и възстановили България. Столицата Велико Търново се превърнала в духовен и книжовен център. Цар Иван Асен II разширил границите до три морета!",c:"c-forest"},
+  {e:"🌙",t:"Османско владичество",s:"Петте тежки века под чужда власт.",d:"От 1396 г. България паднала под Османската империя. Хората плащали тежки данъци и нямали много свободи. Въпреки това запазили езика, вярата и традициите си. Хайдутите – свободни войводи – се борели срещу неправдите и пазели народния дух.",c:"c-lav"},
+  {e:"📖",t:"Възраждането (18-19 в.)",s:"Народът се събудил за свобода.",d:"Паисий Хилендарски написал „История славянобългарска" (1762 г.) и събудил националното съзнание. Отворили се светски училища, печатници и читалища. Васил Левски организирал революционни комитети из цялата страна. Народът се подготвял за голямото Освобождение.",c:"c-sunny"},
+  {e:"🕊️",t:"Освобождението (1878 г.)",s:"Краят на 5 века чуждо иго.",d:"На 3 март 1878 г. след Руско-турската война (1877–78) България отново станала свободна. Героите Васил Левски, Христо Ботев и Георги Раковски платили с живота си за тази свобода. Днес 3 март е национален празник – Ден на Освобождението!",c:"c-sky"},
+];
+
+const timeline=[
+  {y:"681 г.",ev:"Основаване на България",det:"Хан Аспарух побеждава Византия. Столица – Плиска."},
+  {y:"864 г.",ev:"Покръстването",det:"Княз Борис I приема православното християнство."},
+  {y:"886 г.",ev:"Кирилицата в България",det:"Климент и Наум пристигат и разпространяват писмеността."},
+  {y:"893 г.",ev:"Цар Симеон на власт",det:"Начало на Златния век. Столицата се премества в Преслав."},
+  {y:"927 г.",ev:"Признание от Цариград",det:"Симеон умира, но България е призната за царство."},
+  {y:"1185 г.",ev:"Второто царство",det:"Асен и Петър вдигат въстание. Столица – Велико Търново."},
+  {y:"1241 г.",ev:"Иван Асен II",det:"България граничи с три морета. Страната е на върха."},
+  {y:"1396 г.",ev:"Османска власт",det:"Цар Иван Шишман е победен. Началото на 5-вековното робство."},
+  {y:"1762 г.",ev:"Паисий Хилендарски",det:"Пише „История славянобългарска" – зарята на Възраждането."},
+  {y:"1878 г.",ev:"Освобождението",det:"3 март – края на Ottoman Empire след Руско-турската война."},
+  {y:"1908 г.",ev:"Независимостта",det:"Цар Фердинанд обявява пълна независимост на България."},
+];
+
+const figures=[
+  {e:"🗡️",n:"Хан Аспарух",r:"Основател на България",yr:"681 г.",col:"#FAC775",d:"Хан Аспарух повел прабългарите от север на юг от Дунава. Победил Византийската армия и сключил мирен договор, с който се родила България. Той е смятан за истинския основател на нашата държава."},
+  {e:"⛪",n:"Княз Борис I",r:"Покръстителят",yr:"864 г.",col:"#AFA9EC",d:"Борис I взел смелото решение да покръсти целия български народ. Направил го въпреки съпротивата на болярите. Покръстването обединило прабългари и славяни и дало на България място сред европейските християнски народи."},
+  {e:"👑",n:"Цар Симеон Велики",r:"Цар на Златния век",yr:"893–927 г.",col:"#F09975",d:"Симеон учил в Цариград и говорел гръцки перфектно. Воювал многократно с Византия. При него България имала най-голяма територия и достигнала духовен разцвет. Преслав бил равен на Цариград по красота."},
+  {e:"🦁",n:"Асен и Петър",r:"Освободители от Византия",yr:"1185 г.",col:"#97C459",d:"Братята Асен и Петър организирали въстание в Търново. Борили се дълго и упорито срещу могъщата Византия. Успели да възстановят България и поставили основите на Второто царство."},
+  {e:"📜",n:"Паисий Хилендарски",r:"Будител на народа",yr:"1762 г.",col:"#85B7EB",d:"Монах от Хилендарския манастир в Атон. Написал „История славянобългарска" за 2 години. Книгата обходила ръка по ръка из цялата страна и събудила националното самосъзнание. Той е началото на Възраждането."},
+  {e:"🔥",n:"Васил Левски",r:"Апостолът на свободата",yr:"1837–1873 г.",col:"#F09975",d:"Левски обиколил цяла България и изградил мрежа от революционни комитети. Той вярвал в свободна и равна за всички България. Бил заловен и обесен от турците, но идеята му живее вечно."},
+  {e:"✍️",n:"Кирил и Методий",r:"Създатели на азбуката",yr:"9 век",col:"#FAC775",d:"Братята от Солун създали глаголицата за нуждите на Великоморавия. Техните ученици доработили писмеността в кирилица. Благодарение на тях ние имаме своя азбука – кирилицата, с която пишем и до днес."},
+  {e:"🕊️",n:"Христо Ботев",r:"Поет и революционер",yr:"1848–1876 г.",col:"#97C459",d:"Ботев е поет, журналист и революционер. Пишел пламенни стихове за свободата. Загинал на 28 юни 1876 г. при прехода на четата му над Дунава. Денят му е национален празник – 2 юни."},
+];
+
+const quizQs=[
+  {q:"Коя е годината на основаването на България?",o:["500 г.","681 г.","864 г.","1000 г."],a:1},
+  {q:"Кой хан основал България на Балканите?",o:["Кубрат","Омуртаг","Аспарух","Тервел"],a:2},
+  {q:"В кой град се намирала столицата на Второто царство?",o:["Плиска","Преслав","Велико Търново","София"],a:2},
+  {q:"Кога Паисий написал „История славянобългарска"?",o:["1396 г.","1762 г.","1878 г.","1876 г."],a:1},
+  {q:"Кой е наречен „Апостол на свободата"?",o:["Христо Ботев","Паисий Хилендарски","Васил Левски","Петър Берон"],a:2},
+  {q:"На коя дата е Освобождението на България?",o:["3 март 1878 г.","24 май 1876 г.","22 септ. 1908 г.","2 юни 1876 г."],a:0},
+  {q:"Кой покръстил България?",o:["Симеон","Борис I","Аспарух","Иван Асен II"],a:1},
+  {q:"Кой цар разширил България до три морета?",o:["Симеон","Борис I","Иван Асен II","Иван Шишман"],a:2},
+];
+
+const matchPairs=[
+  {person:"Хан Аспарух",event:"Основал България (681 г.)"},
+  {person:"Паисий Хилендарски",event:"Написал История славянобългарска"},
+  {person:"Васил Левски",event:"Апостолът на свободата"},
+  {person:"Княз Борис I",event:"Покръстил България (864 г.)"},
+  {person:"Цар Симеон",event:"Управлявал Златния век"},
+  {person:"Асен и Петър",event:"Въстанието от 1185 г."},
+];
+
+const memPairs=[
+  {a:"681 г.",b:"Основаване"},
+  {a:"864 г.",b:"Покръстването"},
+  {a:"1185 г.",b:"Второто царство"},
+  {a:"1396 г.",b:"Османска власт"},
+  {a:"1762 г.",b:"Паисий"},
+  {a:"1878 г.",b:"Освобождението"},
+  {a:"24 май",b:"Ден на азбуката"},
+  {a:"3 март",b:"Национален празник"},
+];
+
+// Render topics
+const tg=document.getElementById('topicsGrid');
+topics.forEach(t=>{
+  const c=document.createElement('div');
+  c.className=`topic-card ${t.c}`;
+  c.innerHTML=`<span class="tc-emoji">${t.e}</span><h3>${t.t}</h3><p class="tc-sum">${t.s}</p><p class="tc-det">${t.d}</p><p class="tc-hint">👆 Кликни за повече</p>`;
+  c.onclick=()=>{c.classList.toggle('open');c.querySelector('.tc-hint').style.display=c.classList.contains('open')?'none':'block';};
+  tg.appendChild(c);
+});
+
+// Render timeline
+const tlEl=document.getElementById('tlItems');
+timeline.forEach(item=>{
+  const d=document.createElement('div');
+  d.className='tl-item';
+  d.innerHTML=`<div class="tl-year">${item.y}</div><div class="tl-content"><h4>${item.ev}</h4><p>${item.det}</p></div>`;
+  tlEl.appendChild(d);
+});
+
+// Render figures
+const fg=document.getElementById('figGrid');
+figures.forEach(f=>{
+  const c=document.createElement('div');
+  c.className='fig-card';
+  c.innerHTML=`<div class="fig-top"><div class="fig-avatar" style="background:${f.col}33;border:2px solid ${f.col};">${f.e}</div><div><h3>${f.n}</h3><p class="fig-role">${f.r}</p></div></div><div class="fig-body"><span class="fig-year">${f.yr}</span><p>${f.d}</p></div>`;
+  c.onclick=()=>c.classList.toggle('open');
+  fg.appendChild(c);
+});
+
+// --- QUIZ ---
+let qState={idx:0,score:0,done:false};
+function startQuiz(){
+  qState={idx:0,score:0,done:false};
+  renderQuiz();
+  openModal();
+}
+function renderQuiz(){
+  const box=document.getElementById('modalBox');
+  if(qState.idx>=quizQs.length){showQuizEnd();return;}
+  const q=quizQs[qState.idx];
+  const pct=Math.round(qState.idx/quizQs.length*100);
+  box.innerHTML=`
+    <h2>🧠 Историческа викторина</h2>
+    <div style="font-size:.78rem;color:var(--muted);margin-bottom:.5rem;">Въпрос ${qState.idx+1} от ${quizQs.length}</div>
+    <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+    <p class="quiz-q">${q.q}</p>
+    <div class="quiz-opts">${q.o.map((o,i)=>`<button class="qopt" onclick="answerQ(${i})">${o}</button>`).join('')}</div>
+    <div class="quiz-fb" id="qfb"></div>
+    <button class="q-next" id="qnext" onclick="nextQ()">Следващ →</button>
+    <button class="m-close" onclick="closeModal()">Затвори</button>`;
+}
+function answerQ(chosen){
+  const opts=document.querySelectorAll('.qopt');
+  if(!opts.length)return;
+  opts.forEach(b=>b.onclick=null);
+  const a=quizQs[qState.idx].a;
+  opts[a].classList.add('correct');
+  const fb=document.getElementById('qfb');
+  if(chosen===a){qState.score++;fb.textContent='✅ Браво! Правилно!';fb.style.color='#3B6D11';}
+  else{opts[chosen].classList.add('wrong');fb.textContent='❌ Грешка – правилният е маркиран.';fb.style.color='#993C1D';}
+  const nx=document.getElementById('qnext');
+  if(nx)nx.style.display='block';
+}
+function nextQ(){qState.idx++;renderQuiz();}
+function showQuizEnd(){
+  const pct=Math.round(qState.score/quizQs.length*100);
+  const msg=pct>=88?'🏆 Отличен историк!':pct>=63?'😊 Много добре!':pct>=38?'📚 Учи повече!':'💪 Опитай пак!';
+  document.getElementById('modalBox').innerHTML=`
+    <h2>Резултат</h2>
+    <div class="quiz-score">${qState.score}/${quizQs.length}</div>
+    <p style="text-align:center;font-size:1.05rem;font-weight:800;">${msg}</p>
+    <p style="text-align:center;color:var(--muted);font-size:.82rem;margin-top:.4rem;">${pct}% верни отговори</p>
+    <button class="q-next" style="display:block;margin:1rem auto 0;width:auto;" onclick="startQuiz()">🔄 Играй отново</button>
+    <button class="m-close" style="display:block;margin:.5rem auto 0;" onclick="closeModal()">Затвори</button>`;
+}
+
+// --- MATCHING ---
+let mState={sel:null,matched:[]};
+function startMatching(){
+  mState={sel:null,matched:[]};
+  const shuffledP=[...matchPairs].sort(()=>Math.random()-.5);
+  const shuffledE=[...matchPairs].sort(()=>Math.random()-.5);
+  const box=document.getElementById('modalBox');
+  box.innerHTML=`
+    <h2>🔗 Свържи личност–събитие</h2>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:.5rem;">Натисни личност, после събитие, за да ги свържеш.</p>
+    <div class="match-grid">
+      <div class="match-col" id="mLeft">${shuffledP.map((p,i)=>`<button class="m-item" data-id="${matchPairs.indexOf(p)}" data-side="L" onclick="pickMatch(this)">${p.person}</button>`).join('')}</div>
+      <div class="match-col" id="mRight">${shuffledE.map((p,i)=>`<button class="m-item" data-id="${matchPairs.indexOf(p)}" data-side="R" onclick="pickMatch(this)">${p.event}</button>`).join('')}</div>
+    </div>
+    <div class="match-fb" id="mfb"></div>
+    <button class="m-close" onclick="closeModal()">Затвори</button>`;
+  openModal();
+}
+function pickMatch(el){
+  if(el.classList.contains('matched'))return;
+  if(!mState.sel){
+    if(el.dataset.side==='R'){el.classList.add('sel');mState.sel=el;return;}
+    el.classList.add('sel');mState.sel=el;return;
+  }
+  const prev=mState.sel;
+  if(prev.dataset.side===el.dataset.side){prev.classList.remove('sel');el.classList.add('sel');mState.sel=el;return;}
+  prev.classList.remove('sel');
+  const fb=document.getElementById('mfb');
+  if(prev.dataset.id===el.dataset.id){
+    prev.classList.add('matched');el.classList.add('matched');
+    mState.matched.push(prev.dataset.id);
+    fb.textContent='✅ Правилно!';fb.style.color='#3B6D11';
+    if(mState.matched.length===matchPairs.length){fb.textContent='🎉 Браво! Свърза всички правилно!';}
+  } else {
+    prev.classList.add('bad');el.classList.add('bad');
+    fb.textContent='❌ Не съвпада – опитай пак!';fb.style.color='#993C1D';
+    setTimeout(()=>{prev.classList.remove('bad');el.classList.remove('bad');},500);
+  }
+  mState.sel=null;
+}
+
+// --- MEMORY ---
+let memState={flipped:[],matched:[],moves:0,lock:false};
+function startMemory(){
+  memState={flipped:[],matched:[],moves:0,lock:false};
+  const cards=[...memPairs,...memPairs].map((p,i)=>({...p,idx:i,isA:i<memPairs.length})).sort(()=>Math.random()-.5);
+  const box=document.getElementById('modalBox');
+  box.innerHTML=`
+    <h2>🃏 Мемори карти</h2>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:.6rem;">Намери двойките – дата + събитие!</p>
+    <div class="mem-stats"><div class="mem-stat">Ходове: <span id="memMoves">0</span></div><div class="mem-stat">Двойки: <span id="memPairs">0</span>/8</div></div>
+    <div class="mem-grid" id="memGrid"></div>
+    <button class="m-close" style="margin-top:.8rem;" onclick="closeModal()">Затвори</button>`;
+  const grid=document.getElementById('memGrid');
+  cards.forEach((card,pos)=>{
+    const el=document.createElement('div');
+    el.className='mem-card';
+    el.dataset.val=card.isA?card.a:card.b;
+    el.dataset.pair=card.a;
+    el.innerHTML=`<div class="mem-back">❓</div><div class="mem-front">${card.isA?card.a:card.b}</div>`;
+    el.onclick=()=>flipMem(el);
+    grid.appendChild(el);
+  });
+  openModal();
+}
+function flipMem(el){
+  if(memState.lock||el.classList.contains('flipped')||el.classList.contains('matched-card'))return;
+  el.classList.add('flipped');
+  memState.flipped.push(el);
+  if(memState.flipped.length===2){
+    memState.moves++;
+    document.getElementById('memMoves').textContent=memState.moves;
+    memState.lock=true;
+    const [a,b]=memState.flipped;
+    if(a.dataset.pair===b.dataset.pair&&a.dataset.val!==b.dataset.val){
+      a.classList.add('matched-card');b.classList.add('matched-card');
+      memState.matched.push(a.dataset.pair);
+      document.getElementById('memPairs').textContent=memState.matched.length;
+      memState.flipped=[];memState.lock=false;
+      if(memState.matched.length===memPairs.length){
+        setTimeout(()=>{
+          document.getElementById('modalBox').insertAdjacentHTML('beforeend',`<p style="font-weight:800;color:#3B6D11;font-size:1rem;margin-top:.8rem;">🎉 Браво! Намери всички двойки за ${memState.moves} хода!</p>`);
+        },300);
+      }
+    } else {
+      setTimeout(()=>{a.classList.remove('flipped');b.classList.remove('flipped');memState.flipped=[];memState.lock=false;},900);
+    }
+  }
+}
+
+function openModal(){document.getElementById('modal').classList.add('open');}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+</script>
